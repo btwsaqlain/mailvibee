@@ -1,0 +1,47 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  php-and-schema:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: mailvibee
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_NAME: mailvibee
+      DB_USER: root
+      DB_PASS: root
+      APP_URL: https://example.test
+      APP_SECRET: ci-only-secret-with-at-least-32-random-bytes
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: curl, mbstring, openssl, pdo_mysql
+          coverage: none
+      - name: Check PHP syntax
+        run: find . -type f -name '*.php' -not -path './dist/*' -print0 | xargs -0 -n1 php -l
+      - name: Import the fresh-install schema
+        run: mysql -h 127.0.0.1 -uroot -proot mailvibee < database/schema.sql
+      - name: Check the schema table count
+        run: test "$(mysql -N -h 127.0.0.1 -uroot -proot mailvibee -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'mailvibee'")" -eq 19
+      - name: Check the CLI installer
+        run: php install.php
+      - name: Run smoke checks
+        run: php tests/smoke.php
