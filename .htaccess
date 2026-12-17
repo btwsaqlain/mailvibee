@@ -1,0 +1,8 @@
+# Apache 2.4. Keep private application data and development files off the web.
+<FilesMatch "(?i)(^error_log$|\.(sql|zip|log|lock|bak|md|bat|env)$)">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:\.local|\.git|tests|includes|backups|uploads|portal/templates)(?:/|$) - [F,NC]
+</IfModule>

@@ -1,0 +1,28 @@
+# Local and deployment configuration
+includes/config.local.php
+.env
+.env.*
+!.env.example
+
+# Deployment bundles and generated exports
+/dist/
+/\.github-release-staging/
+/backups/
+*.zip
+*.sql
+!/database/schema.sql
+
+# User uploads and runtime data
+/uploads/*
+!/uploads/.htaccess
+/portal/*.log
+/portal/*.lock
+/portal/error_log
+
+# Local/editor/OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
