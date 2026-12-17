@@ -1,0 +1,56 @@
+.site-nav .nav-inner,.post {width:min(1180px, 90%);margin:auto}
+.site-nav {padding:0;background:rgba(14,16,19,.96)}
+.site-nav .nav-inner {height:76px}
+.site-nav .logo-text {font-size:21px;letter-spacing:-1px}
+.site-nav .logo-icon {color:#20190e}
+.site-nav .logo-icon svg {width:21px;height:21px}
+.site-nav .nav-links a[aria-current] {color:var(--brand)}
+.site-toggle {display:none}
+.dispatch,.workflow,.post-end {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:64px 0;gap:3%}
+.dispatch {min-height:min(740px,83vh);padding:42px 0}
+.caption {font:600 11px/1.6 Consolas,monospace;text-transform:uppercase;color:var(--brand);letter-spacing:1.6px;display:flex;align-items:center;gap:12px}
+.caption:before {content:'';width:30px;height:2px;background:currentColor}
+.dispatch h1 {font-size:clamp(48px,5.65vw,76px);letter-spacing:-.066em;line-height:1.09;margin:26px 0}
+.dispatch em {font:italic 1.13em/1 Georgia,serif;color:#ff9756;letter-spacing:-.055em}
+.post p {color:#b5bac3;font-size:17px;line-height:1.7;max-width:44ch}
+.dispatch p {font-size:clamp(17px,1.5vw,20px);max-width:39ch}
+.post-actions {display:flex;align-items:center;gap:26px;margin-top:36px}
+.post-actions a:not(.btn) {color:var(--text);font-size:14px;font-weight:600}
+.post-actions a:not(.btn):hover {color:var(--brand)}
+.post .btn {padding:14px 22px;font-size:15px;gap:22px}
+.letter-art {display:block;width:100%}
+.workflow,.post-end {border-top:1px solid var(--border);padding:90px 0}
+.workflow {align-items:start;scroll-margin-top:70px}
+.workflow>div {position:sticky;top:126px}
+.post h2 {font-size:clamp(36px,4vw,54px);letter-spacing:-.055em;line-height:1.1}
+.workflow h2 {margin:22px 0}
+.workflow ol {list-style:none;counter-reset:steps}
+.workflow li {position:relative;counter-increment:steps;padding:32px 0 32px 54px;border-bottom:1px solid var(--border)}
+.workflow li:first-child {padding-top:0}
+.workflow li:last-child {border:none;padding-bottom:0}
+.workflow li:before {content:counter(steps,decimal-leading-zero);position:absolute;left:0;color:var(--brand);font:14px/2.4 Consolas,monospace}
+.workflow h3 {font-size:23px;letter-spacing:-.035em;margin-bottom:10px}
+.post-end .btn {justify-self:end}
+@media(max-width:960px){
+    .site-nav .nav-links {display:none;position:absolute;inset:100% 0 auto;padding:12px 5%;background:var(--surface);border-bottom:1px solid var(--border)}
+    .site-nav .nav-links.open {display:block}
+    .site-nav .nav-links a {display:block;padding:12px}
+    .site-toggle {display:block;font:inherit;font-size:14px;background:none;border:1px solid var(--border);color:var(--text);padding:10px;border-radius:8px}
+    .site-nav .nav-cta {gap:6px}
+    .site-nav .nav-inner {height:64px}
+}
+@media(max-width:760px){
+    .dispatch,.workflow,.post-end {grid-template-columns:1fr;gap:36px;padding:48px 0}
+    .workflow>div {position:static}
+    .dispatch h1 {font-size:clamp(38px,10.7vw,66px);margin:20px 0}
+    .letter-art {width:min(100%,440px);margin:auto}
+    .post-end .btn {justify-self:start}
+    .post-actions {margin-top:26px;gap:16px}
+    .post .btn {padding:12px 16px;gap:10px}
+    .workflow li {padding-left:36px}
+    .site-nav .nav-cta .btn {display:none}
+    .nav-btn-ghost {padding:8px}
+}
+@media(prefers-reduced-motion:no-preference){html {scroll-behavior:smooth}}
+.contact-card,.contact-card > div,.contact-left,.contact-right {min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.contact-hero,.split-contact-section {padding:40px 18px}.contact-card {padding:18px;gap:12px}.contact-cards-grid {grid-template-columns:minmax(0,1fr)}}
