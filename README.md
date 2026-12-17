@@ -85,4 +85,7 @@ GitHub Actions also checks PHP syntax, runs the smoke check, and imports the dat
 
 Use contact data you are allowed to contact, identify the sender accurately, follow provider sending limits and applicable email laws, and honor opt-outs and suppression requests. Open and click tracking may be subject to privacy requirements. The built-in suppression list currently handles detected hard bounces; review your deployment's unsubscribe process before sending campaigns.
 
-See [`SECURITY.md`](SECURITY.md) for vulnerability reporting and [`DEPLOYMENT.md`](DEPLOYMENT.md) for server setup. This project does not currently include a license; public visibility on GitHub does not grant reuse or redistribution rights.
+MailVibee is available under the [MIT License](LICENSE), which permits use, modification, and redistribution subject to retaining the copyright and license notice.
+
+See [`SECURITY.md`](SECURITY.md) for vulnerability reporting and [`DEPLOYMENT.md`](DEPLOYMENT.md) for server setup.
+
