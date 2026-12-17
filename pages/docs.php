@@ -10,7 +10,7 @@ include __DIR__ . '/../includes/site_nav.php';
     <p class="page-subtitle">Everything you need to go from signup to your first successful campaign in under 5 minutes.</p>
 
     <h2>1. Create Your Account</h2>
-    <p>Head to <a href="/portal/register.php">the signup page</a> and create your account with your name, email, and a password (minimum 8 characters). You'll be logged in immediately and taken to your dashboard.</p>
+    <p>Head to <a href="/portal/register.php">the signup page</a> and create your account with your name, email, and a password of at least 12 characters with uppercase, lowercase, number, and special characters. Verify your email before signing in.</p>
 
     <h2>2. Add an SMTP Account</h2>
     <p>Navigate to <strong>SMTP Accounts</strong> in the sidebar. You'll need:</p>
