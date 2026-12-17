@@ -1,8 +1,8 @@
 <?php
 // Site head component
-$siteTitle = $siteTitle ?? 'MailVibee — Email Campaigns That Actually Convert';
-$siteDescription = $siteDescription ?? 'Send personalized email campaigns at scale with SMTP rotation, open tracking, and a visual editor. Built for teams that move fast.';
-$siteUrl = 'https://mailvibee.com';
+$siteTitle = $siteTitle ?? 'MailVibee | Self-Hosted Cold Email';
+$siteDescription = $siteDescription ?? 'Personalize email campaigns, set a human sending cadence, and manage replies from your connected mailboxes.';
+$siteUrl = rtrim(getenv('APP_URL') ?: 'https://esend.vibeecodex.com', '/');
 $siteImage = $siteUrl . '/assets/images/dashboard_mockup.png';
 ?>
 <!DOCTYPE html>
@@ -48,13 +48,20 @@ $siteImage = $siteUrl . '/assets/images/dashboard_mockup.png';
             "price": "0",
             "priceCurrency": "USD"
         },
-        "description": "<?= htmlspecialchars($siteDescription) ?>",
+        "description": "<?= htmlspecialchars($siteDescription, ENT_QUOTES, 'UTF-8') ?>",
         "url": "<?= $siteUrl ?>",
         "publisher": {
             "@type": "Organization",
             "name": "VibeeCodex",
             "url": "https://vibeecodex.com"
-        }
+        },
+        "featureList": [
+            "SMTP sending from connected mailboxes",
+            "CSV contact personalization",
+            "Scheduled campaigns and follow-up sequences",
+            "Shared reply inbox and bounce handling",
+            "Campaign analytics and template history"
+        ]
     }
     </script>
 </head>
