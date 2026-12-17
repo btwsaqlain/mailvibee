@@ -1,0 +1,40 @@
+<svg class="letter-art" viewBox="0 0 580 560" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fold" x2=".75" y2="1">
+      <stop stop-color="#ffb261"/><stop offset=".43" stop-color="#ff762e"/><stop offset="1" stop-color="#ce390b"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".25" y2="1">
+      <stop stop-color="#ffb14f"/><stop offset="1" stop-color="#ff591c"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fffdf4"/><stop offset=".7" stop-color="#eee8da"/><stop offset="1" stop-color="#ba9877"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#777" opacity=".45"/></pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V4" stroke="#732409" opacity=".24"/></pattern>
+    <clipPath id="pocket"><rect x="97" y="0" width="386" height="469"/></clipPath>
+  </defs>
+  <rect x="20" y="20" width="540" height="520" fill="url(#dots)"/>
+  <path d="M14 21h14m-7-7v14M554 21h14m-7-7v14M14 541h14m-7-7v14M554 541h14m-7-7v14" stroke="#92918b"/>
+  <path d="M18 395C-20 230 486 245 505 104S266 143 482 167Q534 174 552 135" stroke="#ff8849" stroke-dasharray="5 6" stroke-width="1.5"/>
+  <path d="m532 131 34-17-11 35-7-14z" fill="#ff8849"/>
+  <g transform="rotate(-9 290 290)">
+    <path d="M90 234 275 86Q290 74 305 86L490 234V455Q490 475 470 475H110Q90 475 90 455Z" fill="#a5330c" stroke="#ff8041" stroke-width="2"/>
+    <g clip-path="url(#pocket)">
+      <g id="letter">
+        <rect x="119" y="99" width="342" height="335" rx="9" fill="url(#paper)"/>
+        <g transform="translate(373 119) rotate(6)">
+          <rect width="62" height="73" fill="#f96127" stroke="#fff9ec" stroke-width="4" stroke-dasharray="3 4"/>
+          <path d="M11 19 31 37 51 19V50H11ZM11 50 26 33M51 50 36 33" stroke="#fff4da" stroke-width="2"/>
+          <text x="31" y="64" font-size="9" text-anchor="middle" fill="#fff">MV 01</text>
+        </g>
+        <path d="M290 157q16-9 32 0t32 0t32 0m-96 8q16-9 32 0t32 0t32 0m-96 8q16-9 32 0t32 0t32 0" stroke="#272620" opacity=".6" stroke-width="2"/>
+        <text x="149" y="215" font-family="Georgia,serif" font-size="34" font-style="italic" fill="#24201c">Hi Alex,</text>
+        <path d="M152 244H413M152 263H375M152 282H403M152 301H278" stroke="#c8c1b4" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path d="M90 232 290 366 490 232V456Q490 475 470 475H110Q90 475 90 455Z" fill="url(#fold)" stroke="#ff9853" stroke-width="2"/>
+    <path d="M490 234 290 366 485 467Q490 463 490 456Z" fill="url(#hatch)"/>
+    <path d="M93 465 272 342Q290 330 308 342L487 465Q483 475 470 475H110Q97 475 93 465" fill="url(#face)" stroke="#ffac62" stroke-width="1.4"/>
+    <path d="M272 401 290 416 308 401V426H272Z" stroke="#fff7dc" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>
