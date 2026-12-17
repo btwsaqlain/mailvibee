@@ -4,5 +4,5 @@
 </FilesMatch>
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(?:\.local|\.git|tests|includes|backups|uploads|portal/templates)(?:/|$) - [F,NC]
+    RewriteRule ^(?:\.local|\.git|tests|includes|database|backups|uploads|portal/templates)(?:/|$) - [F,NC]
 </IfModule>

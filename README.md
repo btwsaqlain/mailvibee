@@ -1,25 +1,50 @@
 # MailVibee
 
-MailVibee is a PHP and MySQL email outreach portal with campaign sequences, contact imports, sender accounts, tracking, and a shared inbox.
+MailVibee is a self-hosted cold email and email marketing portal built with PHP and MySQL. It sends through the SMTP accounts you connect, lets you pace delivery between messages, personalizes each email from CSV fields, and brings campaign replies into one inbox.
+
+The goal is practical one-to-one outreach at a chosen cadence: messages come from your configured mailboxes and sender identities. MailVibee does not promise inbox placement or bypass provider limits.
+
+## Features
+
+- Create campaigns and reusable email templates with a visual editor.
+- Import contacts from CSV and personalize subjects and message content with column tags.
+- Set send delays, schedule campaign launches, pause and resume work, and continue sending in the background.
+- Connect multiple SMTP accounts and distribute sends across the accounts you configure.
+- Build delayed follow-up sequences; replies and detected bounces stop later steps for that contact.
+- Run A/B subject and message variants, then review campaign delivery, opens, clicks, failures, and replies.
+- Sync connected IMAP inboxes into Unibox and reply in the same conversation.
+- Track template revisions, add signatures and attachments, export campaign results, and manage hard-bounce suppressions.
+- Keep separate user accounts and their campaigns, templates, and sender settings.
 
 ## Requirements
 
 - PHP 8.1 or later with PDO MySQL, OpenSSL, cURL, and mbstring enabled
 - MySQL 8.0 or MariaDB 10.5+
-- Apache with `.htaccess` support, or equivalent rules for protected application paths
+- Apache 2.4 with `.htaccess` support, or equivalent access restrictions on another web server
+- PHP CLI for installation and scheduled workers
 - HTTPS for any public deployment
 
-## Local setup
+## Database setup
 
-1. Clone this repository into a PHP web server document root.
-2. Create an empty MySQL database and a database user with access to it.
-3. Copy `.env.example` to your server environment, or create `includes/config.local.php` using the example below. Keep that file private; it is ignored by Git.
-4. Set a unique, persistent `APP_SECRET` with at least 32 random bytes. Do not change it after users have stored SMTP credentials, because those credentials are encrypted with this key.
-5. Set `APP_URL` to the canonical HTTPS URL for the site.
-6. Run the CLI installer: `php install.php`.
-7. Configure scheduled PHP CLI jobs as described in [DEPLOYMENT.md](DEPLOYMENT.md).
+Create an empty database and a database user with access to it. The schema is available in [`database/schema.sql`](database/schema.sql).
 
-Example `includes/config.local.php`:
+You can import it directly:
+
+```sh
+mysql -u mailvibee_user -p mailvibee < database/schema.sql
+```
+
+Or let the CLI installer apply the same schema:
+
+```sh
+php install.php
+```
+
+Both commands require an existing database. Existing installations should be backed up before updating; the application includes compatibility upgrades for older schemas.
+
+## Configuration
+
+Set deployment values in the PHP process environment or create `includes/config.local.php` from the example below. `.env.example` is a reference file; MailVibee does not load `.env` files itself. Keep real configuration outside version control.
 
 ```php
 <?php
@@ -38,15 +63,26 @@ define('SYS_SMTP_USER', '');
 define('SYS_SMTP_PASS', '');
 ```
 
-The local config file takes precedence over environment variables. Keep it outside version control and restrict access to it on the server.
+Generate a persistent `APP_SECRET` with at least 32 random bytes. Do not rotate it while encrypted sender passwords exist unless you have a migration plan. `MAILVIBEE_ADMIN_ID` is a separate environment variable: set it to the numeric ID of the trusted account that should have site-wide administration and backup access.
 
-## Security notes
+After installation, open `/portal/register.php` to create an account. Restrict or remove `install.php` after setup.
 
-- Do not commit real credentials, `.env` files, database dumps, backups, uploads, or runtime logs.
-- Remove or restrict the installer after initial setup, and keep `includes/`, `uploads/`, and other data directories inaccessible over HTTP.
-- Use only contact lists you are permitted to email. Follow applicable anti-spam rules and honor unsubscribe and suppression requests.
-- See [SECURITY.md](SECURITY.md) to report a security issue.
+## Scheduled jobs
 
-## Project status
+Campaign scheduling, recovery, reply and bounce checks, and backups use PHP CLI jobs. Add the example entries from [`DEPLOYMENT.md`](DEPLOYMENT.md) to your host's cron panel and replace the PHP binary, project path, and administrator ID with your own values.
 
-This is an early-stage project. Review the setup and security requirements before exposing an installation to the public internet. There is no license file yet, so publication on GitHub does not grant permission to reuse or redistribute the code.
+## Checks
+
+Run the local smoke check with:
+
+```sh
+php tests/smoke.php
+```
+
+GitHub Actions also checks PHP syntax, runs the smoke check, and imports the database schema into MySQL on pushes and pull requests.
+
+## Responsible use
+
+Use contact data you are allowed to contact, identify the sender accurately, follow provider sending limits and applicable email laws, and honor opt-outs and suppression requests. Open and click tracking may be subject to privacy requirements. The built-in suppression list currently handles detected hard bounces; review your deployment's unsubscribe process before sending campaigns.
+
+See [`SECURITY.md`](SECURITY.md) for vulnerability reporting and [`DEPLOYMENT.md`](DEPLOYMENT.md) for server setup. This project does not currently include a license; public visibility on GitHub does not grant reuse or redistribution rights.
